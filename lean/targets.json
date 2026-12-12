@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-003603-77AA-NieuwlandNumbersOfTheDodecahedronAndIcosahedron",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $D$ be a regular dodecahedron and $I$ a regular icosahedron. Let $\\xi$ be the unique real root in $(1.01075,1.01085)$ of the equation\n\n$$\n2025x^8-11970x^6+17009x^4-9000x^2+2000=0.\n$$\n\nThe stated interval isolates the root reported as $\\xi\\approx 1.0108$ in both sources. Prove or disprove the conjecture\n\n$$\n\\nu(D)=\\nu(I)=\\xi.\n$$",
+          "title": "The Nieuwland numbers of the regular dodecahedron and icosahedron",
+          "value": "The conjecture asks for the exact optimum of the passage scale for each of two dual Platonic solids and predicts a common algebraic value."
+        },
+        "zh": {
+          "statement": "令 $D$ 为正十二面体，$I$ 为正二十面体。设 $\\xi$ 为下列方程在区间 $(1.01075,1.01085)$ 内的唯一实根。\n\n$$\n2025x^8-11970x^6+17009x^4-9000x^2+2000=0.\n$$\n\n该区间隔离了两篇文献中记作 $\\xi\\approx 1.0108$ 的根。证明或否证以下猜想。\n\n$$\n\\nu(D)=\\nu(I)=\\xi.\n$$",
+          "title": "正十二面体与正二十面体的 Nieuwland 数",
+          "value": "该猜想要求确定一对互为对偶的柏拉图立体各自的最佳穿孔缩放比，并预言两者等于同一个代数数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jakob Steininger",
+          "Sergey Yurkevich"
+        ],
+        "locator": "Extended abstract, HAL PDF page three, numbered page two, closing paragraph of Section One and Figures Three and Four. Octahedron preprint, page one, Section One and Equation Three, and page seven, first item of Section Three.",
+        "path": "README.md",
+        "prior_credit": "In the 2022 extended abstract, Steininger and Yurkevich report constructions suggesting a common optimum and give the polynomial for the candidate scale. In 2026 the same authors cite that passage as the source of the explicit equality conjecture in Equation Three and record the question as open in Section Three.",
+        "revision": "7313a7c8ad973538299b964387c19edea9f83886",
+        "sha256": "a2829256668ce2ff8d758fc1b3e68313d5d417290da7a7687bcd5001723c0541"
+      },
+      "state": "preparing",
+      "target_digest": "5a4b147c5ba82e65d3709e78d09728e88926988719dbcf4a691fc053aa58fbfb"
+    }
+  }
 }
