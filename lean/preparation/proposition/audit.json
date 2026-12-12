@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both interval endpoints are excluded, with exact rational values corresponding to the displayed finite decimals.",
+      "clause": "isolated-polynomial-root",
+      "conclusion": "The selected real number must satisfy the polynomial equation and serves as the common candidate for both solids.",
+      "definitions": "The frozen interval isolates the polynomial root whose approximation is reported in the original abstract and Equation Three of the preprint.",
+      "dependencies": "Real arithmetic and the coefficients of the published polynomial specify the value independently of the projection problem.",
+      "hypotheses": "The two strict rational bounds select the open interval and the even polynomial has the published coefficients.",
+      "nonvacuity": "The polynomial has opposite endpoint signs and is strictly decreasing on the closed interval, so the selector fixes exactly one root.",
+      "quantifiers": "The outer existential quantifier selects one real number shared by both assertions about least upper bounds.",
+      "scope_and_credit": "Steininger and Yurkevich supplied the polynomial and approximate scale in 2022. The interval is the manuscript’s exact selector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coordinates in the cyclic vertices are literal zeros. Each nonzero coordinate admits both signs, and all three cyclic positions occur.",
+      "clause": "regular-polyhedra-vertex-sets",
+      "conclusion": "The two vertex sets fix regular representatives of the two solids named in Equation Three, with their quantities invariant under similarity.",
+      "definitions": "The dodecahedron uses eight signed cube corners and the twelve cyclic vertices at the golden ratio and its reciprocal. The icosahedron uses twelve cyclic vertices at one and the golden ratio.",
+      "dependencies": "The formalization uses real square root, product coordinates and set union. Similarities carry the projection problem to an equivalent one.",
+      "hypotheses": "The vertices are real triples and the golden ratio is the positive value given by adding one to the square root of five and halving.",
+      "nonvacuity": "The twelve icosahedral vertices span three dimensions, and the eight cube corners already span three dimensions for the dodecahedron.",
+      "quantifiers": "Each sign is independently existentially chosen from negative one and positive one. The three coordinate orders are joined by disjunction.",
+      "scope_and_credit": "These vertex coordinates implement the regular solids in the independent question of Steininger and Yurkevich.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Gram constraints force both projection maps to have rank two. A shadow of either full dimensional hull has planar interior.",
+      "clause": "orthogonal-shadows",
+      "conclusion": "The constraints give an orthonormal basis for each projection plane, with its choice of planar coordinates absorbed in the matrix.",
+      "definitions": "A shadow is the real convex hull of the image of the vertex set by matrix and vector multiplication.",
+      "dependencies": "This uses linear maps commuting with convex hull and the orthonormal row representation stated on page two of the preprint.",
+      "hypotheses": "Both real matrices have two rows and three columns. Each row Gram matrix is the two by two identity matrix.",
+      "nonvacuity": "The matrix that returns the first two coordinates meets the row Gram equations and gives a full dimensional shadow for either solid.",
+      "quantifiers": "The definition applies to each vertex set and either of the two independently selected projection matrices.",
+      "scope_and_credit": "The definition follows Section One of the preprint and its first subsection on orthogonal projection matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and negative scales are excluded. Contact with the boundary of the outer shadow is excluded by open interior.",
+      "clause": "admissible-positive-scales",
+      "conclusion": "The membership predicate expresses exactly the feasible passage scales whose supremum defines the Nieuwland number.",
+      "definitions": "The inner shadow is scaled pointwise and translated. The resulting set must be contained in the ordinary open planar interior of the outer shadow.",
+      "dependencies": "Linearity of projection moves scaling before or after projecting. The affine image in Lean applies the translation after scaling.",
+      "hypotheses": "The two row Gram constraints bind the independent projections, and the positive real scale multiplies only the inner shadow.",
+      "nonvacuity": "The two full dimensional hulls contain a ball about the origin. With one common shadow and zero translation, factors strictly between zero and one are feasible.",
+      "quantifiers": "For each scale the set requires a positive real factor and the existence of two real projection matrices and one planar translation.",
+      "scope_and_credit": "The definition retains the full projection and translation quantifiers from page one of the preprint by Steininger and Yurkevich.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Supremal scales may approach a limiting boundary configuration. The two least upper bound assertions allow suprema without feasible attainment.",
+      "clause": "common-least-upper-bound",
+      "conclusion": "Establishing the conjunction proves Equation Three. A failure of either equality with the isolated root suffices to refute it.",
+      "definitions": "A least upper bound bounds every feasible positive scale and is at most every upper bound of that same set.",
+      "dependencies": "Real least upper bounds express the two suprema in Section One. The root constraint identifies the same value for both.",
+      "hypotheses": "The two sets use the same strict passage test for the respective solids, with their projection and translation witnesses chosen separately.",
+      "nonvacuity": "Both scale sets contain factors between zero and one and are bounded above, since projected diameters are uniformly bounded above and bounded away from zero.",
+      "quantifiers": "One real root must be a least upper bound for each admissible set, and the conjunction requires both assertions.",
+      "scope_and_credit": "Page one, Equation Three states the complete conjecture. Page seven of the same version explicitly records the pair as open.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b2954407fcaf6acce929f7cba78ce1d4d2ca68bc7087c61ffc95aef5eb718a0d",
+  "repository": "lean4human/L4H-20261212-003603-77AA-NieuwlandNumbersOfTheDodecahedronAndIcosahedron",
+  "reviewer_operation": "site-review-d98L0j-rcU7FxqhSUKlWvL4EcUeS96qIvXkdkHOKKas",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first version of The Nieuwland number of the Octahedron defines admissibility on page one and gives orthogonal row matrices on page two. Equation Three explicitly conjoins the values of the regular dodecahedron and icosahedron and cites the 2022 passage giving the polynomial. The frozen target uses independent projections, keeps the translation quantifier and requires open interior. Its two least upper bound statements therefore cover both equalities. The strictly isolated root specifies the reported common scale. Page seven records that this precise conjecture remains open in the cited version.",
+  "source_digest": "a2829256668ce2ff8d758fc1b3e68313d5d417290da7a7687bcd5001723c0541",
+  "target_id": "proposition"
+}

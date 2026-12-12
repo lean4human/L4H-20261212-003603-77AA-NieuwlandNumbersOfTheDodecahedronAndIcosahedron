@@ -24,6 +24,30 @@
           "value": "该猜想要求确定一对互为对偶的柏拉图立体各自的最佳穿孔缩放比，并预言两者等于同一个代数数。"
         }
       },
+      "review": {
+        "boundary_cases": "The root lies in a strict open interval. Admissibility requires open interior and the supremum may be approached without attainment.",
+        "correspondence": {
+          "conclusion": "There is an isolated real root of the stated polynomial that is the least upper bound of the admissible scales for each solid.",
+          "correspondence": "The projection constraints reproduce the source definition of admissibility, and each least upper bound is precisely the corresponding Nieuwland number.",
+          "definitions": "The target implements real vertex sets, convex hulls of orthogonal projections, translation, positive scaling and least upper bounds.",
+          "hypotheses": "The target uses regular dodecahedral and icosahedral vertex sets and allows independent orthogonal projections and an arbitrary planar translation for each feasible factor.",
+          "reviewer": "site-review-d98L0j-rcU7FxqhSUKlWvL4EcUeS96qIvXkdkHOKKas",
+          "scope": "The conjecture of Equation Three covers two exact values. The octahedron theorem and the preprint’s other conjectures concern separate objects or statements.",
+          "source_statement": "Equation Three in the first version of the octahedron preprint states the two equalities and repeats the candidate polynomial from the 2022 extended abstract."
+        },
+        "dependencies": "The target imports Mathlib for real square root, matrix action and transpose, convex hull, interior and least upper bounds. The literature supplies the definition and conjectured value.",
+        "domains": "Real triples describe spatial vertices. Real pairs describe points and translations in the projection plane. All admissible scale factors are positive reals.",
+        "evidence": {
+          "audit_sha256": "28d1a16ea4538675d6aaac7b7c397a781f46530fc98c02a3b963aec601a8ad58",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b2954407fcaf6acce929f7cba78ce1d4d2ca68bc7087c61ffc95aef5eb718a0d"
+        },
+        "nonvacuity": "Exact endpoint signs and strict decrease give one root in the chosen interval. Centered full dimensional solids give nonempty admissible sets and uniform bounds on feasible scales.",
+        "preparer": "site-publication-7313a7c8ad973538299b964387c19edea9f83886",
+        "reviewer": "site-review-d98L0j-rcU7FxqhSUKlWvL4EcUeS96qIvXkdkHOKKas",
+        "source_sha256": "a2829256668ce2ff8d758fc1b3e68313d5d417290da7a7687bcd5001723c0541",
+        "target_digest": "5a4b147c5ba82e65d3709e78d09728e88926988719dbcf4a691fc053aa58fbfb"
+      },
       "source": {
         "authors": [
           "Jakob Steininger",
@@ -35,7 +59,7 @@
         "revision": "7313a7c8ad973538299b964387c19edea9f83886",
         "sha256": "a2829256668ce2ff8d758fc1b3e68313d5d417290da7a7687bcd5001723c0541"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5a4b147c5ba82e65d3709e78d09728e88926988719dbcf4a691fc053aa58fbfb"
     }
   }

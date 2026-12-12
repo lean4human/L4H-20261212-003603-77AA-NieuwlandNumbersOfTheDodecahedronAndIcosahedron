@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\xi$ be the unique real root in $(1.01075,1.01085)$ of the equation\n\n$$\n2025x^8-11970x^6+17009x^4-9000x^2+2000=0.\n$$\n\nThe stated interval isolates the root reported as $\\xi\\approx 1.0108$ in both sources.",
+      "id": "isolated-polynomial-root",
+      "lean_fragment": "∃ xi : ℝ,\n    (101075 : ℝ) / 100000 < xi ∧ xi < (101085 : ℝ) / 100000 ∧\n    2025 * xi ^ 8 - 11970 * xi ^ 6 + 17009 * xi ^ 4 - 9000 * xi ^ 2 + 2000 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\phi=(1+\\sqrt5)/2$ and let $C(a,b)$ consist of the three cyclic coordinate permutations of $(0,\\pm a,\\pm b)$ with independent signs. The two solids can be represented by\n\n$$\nV_D=\\{(\\pm1,\\pm1,\\pm1)\\}\\cup C(\\phi,\\phi^{-1}),\n\\qquad V_I=C(1,\\phi).\n$$\n\nThe signs in the first set are also independent. These coordinates fix representatives up to similarity, which preserves the Nieuwland number.",
+      "id": "regular-polyhedra-vertex-sets",
+      "lean_fragment": "let phi : ℝ := (1 + Real.sqrt 5) / 2\n  let signs : Set ℝ := {-1, 1}\n  let point : ℝ → ℝ → ℝ → (Fin 3 → ℝ) :=\n    fun x y z i => if i = 0 then x else if i = 1 then y else z\n  let cyclicVertices : ℝ → ℝ → Set (Fin 3 → ℝ) :=\n    fun a b => {v | ∃ s ∈ signs, ∃ t ∈ signs,\n      v = point 0 (s * a) (t * b) ∨\n      v = point (t * b) 0 (s * a) ∨\n      v = point (s * a) (t * b) 0}\n  let dodecahedron : Set (Fin 3 → ℝ) :=\n    {v | ∃ s ∈ signs, ∃ t ∈ signs, ∃ u ∈ signs, v = point s t u} ∪\n      cyclicVertices phi (1 / phi)\n  let icosahedron : Set (Fin 3 → ℝ) := cyclicVertices 1 phi",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a convex polyhedron with vertex set $V\\subset\\mathbb R^3$, put $S_M(V)=\\operatorname{conv}\\{Mv:v\\in V\\}$. Here $M$ ranges over all real $2\\times3$ matrices with $MM^{\\mathsf T}=I_2$, where $I_2$ is the identity matrix.",
+      "id": "orthogonal-shadows",
+      "lean_fragment": "let shadow : Matrix (Fin 2) (Fin 3) ℝ → Set (Fin 3 → ℝ) → Set (Fin 2 → ℝ) :=\n    fun M vertices => convexHull ℝ (Matrix.mulVec M '' vertices)\n  let admissible : Set (Fin 3 → ℝ) → Set ℝ :=\n    fun vertices => {mu | 0 < mu ∧\n      ∃ A B : Matrix (Fin 2) (Fin 3) ℝ, ∃ t : Fin 2 → ℝ,\n        A * A.transpose = 1 ∧ B * B.transpose = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Nieuwland number is\n\n$$\n\\nu(V)=\\sup\\left\\{\\mu\\in\\mathbb R_{>0}\\,\\middle|\\,\n\\exists A,B,\\ \\exists t\\in\\mathbb R^2,\\quad\nt+\\mu S_A(V)\\subseteq\\operatorname{int}\\bigl(S_B(V)\\bigr)\n\\right\\}.\n$$\n\nThe two projection matrices $A,B$ are chosen independently from the stated range. The interior is the open interior in the whole plane.",
+      "id": "admissible-positive-scales",
+      "lean_fragment": "let admissible : Set (Fin 3 → ℝ) → Set ℝ :=\n    fun vertices => {mu | 0 < mu ∧\n      ∃ A B : Matrix (Fin 2) (Fin 3) ℝ, ∃ t : Fin 2 → ℝ,\n        A * A.transpose = 1 ∧ B * B.transpose = 1 ∧\n        ((fun p : Fin 2 → ℝ => fun i => t i + mu * p i) '' (shadow A vertices)) ⊆\n          interior (shadow B vertices)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove the conjecture\n\n$$\n\\nu(D)=\\nu(I)=\\xi.\n$$",
+      "id": "common-least-upper-bound",
+      "lean_fragment": "IsLUB (admissible dodecahedron) xi ∧ IsLUB (admissible icosahedron) xi",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7313a7c8ad973538299b964387c19edea9f83886",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture determines the exact Nieuwland number of each of two dual Platonic solids and predicts that both equal the same isolated root of an eighth degree polynomial.",
+      "credit": "Jakob Steininger and Sergey Yurkevich reported constructions suggesting the common value in their 2022 extended abstract. The same authors state the two equalities explicitly in Equation Three of their 2026 octahedron preprint and record them as open in Section Three.",
+      "motivation": "Rupert’s problem asks whether a solid can pass through a straight tunnel in a congruent copy. The Nieuwland number measures the supremum of the possible enlargement factors for that passage.",
+      "statement": "Let $D$ be a regular dodecahedron and $I$ a regular icosahedron. Let $\\xi$ be the unique real root in $(1.01075,1.01085)$ of the equation\n\n$$\n2025x^8-11970x^6+17009x^4-9000x^2+2000=0.\n$$\n\nThe stated interval isolates the root reported as $\\xi\\approx 1.0108$ in both sources. Prove or disprove the conjecture\n\n$$\n\\nu(D)=\\nu(I)=\\xi.\n$$",
+      "title": "The Nieuwland numbers of the regular dodecahedron and icosahedron"
+    },
+    "zh": {
+      "contribution": "该猜想要求确定一对互为对偶的柏拉图立体各自的 Nieuwland 数，并断言两者等于同一个八次多项式的指定实根。",
+      "credit": "Jakob Steininger 和 Sergey Yurkevich 在二〇二二年的扩展摘要报告了提示共同定值的构造。两位作者于二〇二六年在正八面体预印本第三个编号公式中明确写出这两项等式，并在第三节记载该猜想仍开放。",
+      "motivation": "鲁珀特问题研究一个立体能否穿过其全等副本中的直通孔。Nieuwland 数是这种穿孔所允许的放大倍数的上确界。",
+      "statement": "令 $D$ 为正十二面体，$I$ 为正二十面体。设 $\\xi$ 为下列方程在区间 $(1.01075,1.01085)$ 内的唯一实根。\n\n$$\n2025x^8-11970x^6+17009x^4-9000x^2+2000=0.\n$$\n\n该区间隔离了两篇文献中记作 $\\xi\\approx 1.0108$ 的根。证明或否证以下猜想。\n\n$$\n\\nu(D)=\\nu(I)=\\xi.\n$$",
+      "title": "正十二面体与正二十面体的 Nieuwland 数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-003603-77AA-NieuwlandNumbersOfTheDodecahedronAndIcosahedron",
+  "review_scope": {
+    "boundary_cases": "The root lies in a strict open interval. Admissibility requires open interior and the supremum may be approached without attainment.",
+    "correspondence": {
+      "conclusion": "There is an isolated real root of the stated polynomial that is the least upper bound of the admissible scales for each solid.",
+      "correspondence": "The projection constraints reproduce the source definition of admissibility, and each least upper bound is precisely the corresponding Nieuwland number.",
+      "definitions": "The target implements real vertex sets, convex hulls of orthogonal projections, translation, positive scaling and least upper bounds.",
+      "hypotheses": "The target uses regular dodecahedral and icosahedral vertex sets and allows independent orthogonal projections and an arbitrary planar translation for each feasible factor.",
+      "reviewer": "site-review-d98L0j-rcU7FxqhSUKlWvL4EcUeS96qIvXkdkHOKKas",
+      "scope": "The conjecture of Equation Three covers two exact values. The octahedron theorem and the preprint’s other conjectures concern separate objects or statements.",
+      "source_statement": "Equation Three in the first version of the octahedron preprint states the two equalities and repeats the candidate polynomial from the 2022 extended abstract."
+    },
+    "dependencies": "The target imports Mathlib for real square root, matrix action and transpose, convex hull, interior and least upper bounds. The literature supplies the definition and conjectured value.",
+    "domains": "Real triples describe spatial vertices. Real pairs describe points and translations in the projection plane. All admissible scale factors are positive reals.",
+    "nonvacuity": "Exact endpoint signs and strict decrease give one root in the chosen interval. Centered full dimensional solids give nonempty admissible sets and uniform bounds on feasible scales.",
+    "preparer": "site-publication-7313a7c8ad973538299b964387c19edea9f83886",
+    "reviewer": "site-review-d98L0j-rcU7FxqhSUKlWvL4EcUeS96qIvXkdkHOKKas",
+    "source_sha256": "a2829256668ce2ff8d758fc1b3e68313d5d417290da7a7687bcd5001723c0541",
+    "target_digest": "5a4b147c5ba82e65d3709e78d09728e88926988719dbcf4a691fc053aa58fbfb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jakob Steininger",
+      "Sergey Yurkevich"
+    ],
+    "locator": "Extended abstract, HAL PDF page three, numbered page two, closing paragraph of Section One and Figures Three and Four. Octahedron preprint, page one, Section One and Equation Three, and page seven, first item of Section Three.",
+    "path": "README.md",
+    "prior_credit": "In the 2022 extended abstract, Steininger and Yurkevich report constructions suggesting a common optimum and give the polynomial for the candidate scale. In 2026 the same authors cite that passage as the source of the explicit equality conjecture in Equation Three and record the question as open in Section Three.",
+    "revision": "7313a7c8ad973538299b964387c19edea9f83886",
+    "sha256": "a2829256668ce2ff8d758fc1b3e68313d5d417290da7a7687bcd5001723c0541"
+  },
+  "source_digest": "a2829256668ce2ff8d758fc1b3e68313d5d417290da7a7687bcd5001723c0541",
+  "sources": {
+    "README.md": {
+      "sha256": "a2829256668ce2ff8d758fc1b3e68313d5d417290da7a7687bcd5001723c0541"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let phi : ℝ := (1 + Real.sqrt 5) / 2\n  let signs : Set ℝ := {-1, 1}\n  let point : ℝ → ℝ → ℝ → (Fin 3 → ℝ) :=\n    fun x y z i => if i = 0 then x else if i = 1 then y else z\n  let cyclicVertices : ℝ → ℝ → Set (Fin 3 → ℝ) :=\n    fun a b => {v | ∃ s ∈ signs, ∃ t ∈ signs,\n      v = point 0 (s * a) (t * b) ∨\n      v = point (t * b) 0 (s * a) ∨\n      v = point (s * a) (t * b) 0}\n  let dodecahedron : Set (Fin 3 → ℝ) :=\n    {v | ∃ s ∈ signs, ∃ t ∈ signs, ∃ u ∈ signs, v = point s t u} ∪\n      cyclicVertices phi (1 / phi)\n  let icosahedron : Set (Fin 3 → ℝ) := cyclicVertices 1 phi\n  let shadow : Matrix (Fin 2) (Fin 3) ℝ → Set (Fin 3 → ℝ) → Set (Fin 2 → ℝ) :=\n    fun M vertices => convexHull ℝ (Matrix.mulVec M '' vertices)\n  let admissible : Set (Fin 3 → ℝ) → Set ℝ :=\n    fun vertices => {mu | 0 < mu ∧\n      ∃ A B : Matrix (Fin 2) (Fin 3) ℝ, ∃ t : Fin 2 → ℝ,\n        A * A.transpose = 1 ∧ B * B.transpose = 1 ∧\n        ((fun p : Fin 2 → ℝ => fun i => t i + mu * p i) '' (shadow A vertices)) ⊆\n          interior (shadow B vertices)}\n  ∃ xi : ℝ,\n    (101075 : ℝ) / 100000 < xi ∧ xi < (101085 : ℝ) / 100000 ∧\n    2025 * xi ^ 8 - 11970 * xi ^ 6 + 17009 * xi ^ 4 - 9000 * xi ^ 2 + 2000 = 0 ∧\n    IsLUB (admissible dodecahedron) xi ∧ IsLUB (admissible icosahedron) xi\n",
+    "state": "preparing",
+    "target_digest": "5a4b147c5ba82e65d3709e78d09728e88926988719dbcf4a691fc053aa58fbfb"
+  },
+  "target_id": "proposition"
+}
